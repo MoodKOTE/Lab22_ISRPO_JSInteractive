@@ -1,5 +1,7 @@
+import { Calculator } from "./calculator.js";
+
 const display = document.getElementById("display");
-const buttons = document.getElementById("button");
+const buttons = document.querySelectorAll("button");
 const clearBtn = document.getElementById("clear");
 let expression = "";
 
@@ -25,3 +27,8 @@ buttons.forEach((button) => {
         display.value = expression;
     });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+    const calc = new Calculator();
+    calc.init();
+})
